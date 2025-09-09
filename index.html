@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SureLoans - Quick & Easy Loan Applications</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .calculator-result {
+            background: #f7fafc;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .result-item:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-top: 2px solid #667eea;
+            padding-top: 15px;
+        }
+
+        .loan-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .loan-type-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .loan-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .loan-type-card h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .loan-type-card p {
+            color: #718096;
+            line-height: 1.6;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-pending {
+            background: #fef5e7;
+            color: #d69e2e;
+        }
+
+        .status-approved {
+            background: #f0fff4;
+            color: #38a169;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .application-success {
+            background: #f0fff4;
+            border: 2px solid #38a169;
+            color: #2f855a;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏦 SureLoans</h1>
+            <p>Your trusted partner for quick and easy loan solutions</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Loan Calculator -->
+            <div class="card">
+                <h2>💰 Loan Calculator</h2>
+                <div class="form-group">
+                    <label for="loanAmount">Loan Amount (K)</label>
+                    <input type="number" id="loanAmount" placeholder="Enter loan amount in thousands" min="1000" max="100000" value="25000">
+                </div>
+                <div class="form-group">
+                    <label for="interestRate">Interest Rate (%)</label>
+                    <input type="number" id="interestRate" placeholder="Enter interest rate" min="0.1" max="30" step="0.1" value="5.5">
+                </div>
+                <div class="form-group">
+                    <label for="loanTerm">Loan Term (months)</label>
+                    <input type="number" id="loanTerm" placeholder="Enter loan term" min="6" max="360" value="36">
+                </div>
+                <button class="btn" onclick="calculateLoan()">Calculate Payment</button>
+                
+                <div id="calculatorResult" class="calculator-result hidden">
+                    <div class="result-item">
+                        <span>Monthly Payment:</span>
+                        <span id="monthlyPayment">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Interest:</span>
+                        <span id="totalInterest">$0</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">$0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loan Application Form -->
+            <div class="card">
+                <h2>📋 Apply for a Loan</h2>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                
+                <form id="loanApplication">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="income">Monthly Income (K)</label>
+                        <input type="number" id="income" name="income" min="1000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loanPurpose">Loan Purpose</label>
+                        <select id="loanPurpose" name="loanPurpose" required>
+                            <option value="">Select purpose</option>
+                            <option value="personal">Personal Expenses</option>
+                            <option value="home">Home Improvement</option>
+                            <option value="car">Car Purchase</option>
+                            <option value="business">Business</option>
+                            <option value="education">Education</option>
+                            <option value="medical">Medical Expenses</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="requestedAmount">Requested Amount (K)</label>
+                        <div style="position: relative;">
+                            <input type="number" id="requestedAmount" name="requestedAmount" min="1000" max="100000" required>
+                            <span style="position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: #718096; pointer-events: none;">K</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Submit Application</button>
+                </form>
+
+                <div id="applicationSuccess" class="application-success hidden">
+                    <h3>🎉 Application Submitted Successfully!</h3>
+                    <p>Your application ID is: <strong id="applicationId"></strong></p>
+                    <p>We'll review your application and get back to you within 24 hours.</p>
+                    <div class="status-indicator status-pending">Status: Under Review</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Types -->
+        <div class="loan-types">
+            <div class="loan-type-card" onclick="selectLoanType('personal')">
+                <h3>💳 Personal Loans</h3>
+                <p>Quick approval for personal expenses, debt consolidation, or emergency funds. Rates from 5.99%</p>
+            </div>
+            <div class="loan-type-card" onclick="selectLoanType('home')">
+                <h3>🏠 Home Loans</h3>
+                <p>Competitive rates for home purchases and refinancing. Fixed and variable rate options available.</p>
+            </div>
+            <div class="loan-type-card" onclick="selectLoanType('auto')">
+                <h3>🚗 Auto Loans</h3>
+                <p>Finance your dream car with low rates and flexible terms. New and used vehicle financing available.</p>
+            </div>
+            <div class="loan-type-card" onclick="selectLoanType('business')">
+                <h3>💼 Business Loans</h3>
+                <p>Grow your business with our flexible business financing solutions. Equipment, working capital, and more.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Loan Calculator
+        function calculateLoan() {
+            const amount = parseFloat(document.getElementById('loanAmount').value);
+            const rate = parseFloat(document.getElementById('interestRate').value) / 100 / 12;
+            const term = parseInt(document.getElementById('loanTerm').value);
+            
+            if (amount && rate && term) {
+                const monthlyPayment = (amount * rate * Math.pow(1 + rate, term)) / (Math.pow(1 + rate, term) - 1);
+                const totalAmount = monthlyPayment * term;
+                const totalInterest = totalAmount - amount;
+                
+                document.getElementById('monthlyPayment').textContent = (monthlyPayment / 1000).toFixed(2) + 'K';
+                document.getElementById('totalInterest').textContent = (totalInterest / 1000).toFixed(2) + 'K';
+                document.getElementById('totalAmount').textContent = (totalAmount / 1000).toFixed(2) + 'K';
+                document.getElementById('calculatorResult').classList.remove('hidden');
+            }
+        }
+
+        // Progress bar update
+        function updateProgress() {
+            const form = document.getElementById('loanApplication');
+            const inputs = form.querySelectorAll('input[required], select[required]');
+            const filled = Array.from(inputs).filter(input => input.value.trim() !== '').length;
+            const progress = (filled / inputs.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Add event listeners to form inputs
+        document.querySelectorAll('#loanApplication input, #loanApplication select').forEach(input => {
+            input.addEventListener('input', updateProgress);
+            input.addEventListener('change', updateProgress);
+        });
+
+        // Form submission
+        document.getElementById('loanApplication').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Generate application ID
+            const applicationId = 'SL' + Math.random().toString(36).substr(2, 9).toUpperCase();
+            document.getElementById('applicationId').textContent = applicationId;
+            
+            // Hide form and show success message
+            document.getElementById('loanApplication').classList.add('hidden');
+            document.querySelector('.progress-bar').classList.add('hidden');
+            document.getElementById('applicationSuccess').classList.remove('hidden');
+            
+            // Store application data (in a real app, this would go to a server)
+            const formData = new FormData(this);
+            const applicationData = {};
+            formData.forEach((value, key) => {
+                applicationData[key] = value;
+            });
+            
+            console.log('Application submitted:', applicationData);
+        });
+
+        // Loan type selection
+        function selectLoanType(type) {
+            const purposeSelect = document.getElementById('loanPurpose');
+            const mapping = {
+                'personal': 'personal',
+                'home': 'home',
+                'auto': 'car',
+                'business': 'business'
+            };
+            
+            if (mapping[type]) {
+                purposeSelect.value = mapping[type];
+                updateProgress();
+            }
+            
+            // Smooth scroll to application form
+            document.querySelector('#loanApplication').scrollIntoView({
+                behavior: 'smooth',
+                block: 'center'
+            });
+        }
+
+        // Auto-calculate when calculator inputs change
+        document.getElementById('loanAmount').addEventListener('input', calculateLoan);
+        document.getElementById('interestRate').addEventListener('input', calculateLoan);
+        document.getElementById('loanTerm').addEventListener('input', calculateLoan);
+
+        // Initialize calculator
+        calculateLoan();
+    </script>
+</body>
+</html>
